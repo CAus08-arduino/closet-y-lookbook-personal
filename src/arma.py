@@ -1,0 +1,15 @@
+o=open('src/v2.html').read()
+def cut(a,b): i=o.index(a); return o[i:o.index(b,i)]
+simb=cut('<svg width="0" height="0"','<script>\n// Fotos')
+datos=cut('/* ───────── Datos','// id, nombre, capa, arriba')
+colores=cut('const COLORES = {','/* ───────── Piezas visuales')
+form=cut('<dialog id="dlg"','<input id="cambia-foto"')
+fotosJs=cut('async function reducir','/* ───────── Navegación')
+alta=cut("$('p-cat').innerHTML",'ir();\n}')
+aviso=cut('function aviso(txt','/* ───────── Lookbook')
+datos='\n'.join(l for l in datos.split('\n') if not l.startswith('const lista = a'))
+s=open('src/nuevo.html').read()
+for k,v in dict(SIMB=simb,DATOS=datos,COLORES=colores,FORM=form,FOTOSJS=fotosJs,AVISO=aviso,ALTA=alta).items():
+    assert s.count('/*%'+k+'%*/')==1,k; s=s.replace('/*%'+k+'%*/',v)
+s=s.replace('<symbol id="i-ojo"','<symbol id="i-mas2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>\n<symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 7 4.500 11.500 9 16M5 11.500h9.500a5 5 0 0 1 0 10H12" transform="translate(0 -2)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>\n<symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>\n<symbol id="i-der" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>\n<symbol id="i-ajuste" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9M15 5.500v5M9 13.500v5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>\n<symbol id="i-ojo"')
+open('tmp/src.html','w').write(s)

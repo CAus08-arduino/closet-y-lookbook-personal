@@ -1,0 +1,14 @@
+{
+  "name": "closet-y-lookbook-personal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "test": "node pruebas/reglas.js && node pruebas/test.js && node pruebas/gest.js && node pruebas/vt.js && node pruebas/parte.js && node pruebas/axe2.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/mona-sans": "6.0.0",
+    "axe-core": "4.14.1",
+    "tailwindcss": "3.4.17"
+  }
+}

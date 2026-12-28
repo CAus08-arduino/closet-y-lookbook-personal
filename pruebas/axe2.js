@@ -1,0 +1,5 @@
+process.chdir(require('fs').mkdirSync(__dirname+'/salida',{recursive:true})||__dirname+'/salida');
+const {chromium}=require('playwright');const fs=require('fs');const src=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');(async()=>{const b=await chromium.launch();
+await Promise.all([[390,844],[1280,800]].map(async([w,h])=>{for(const v of ['lookbook','cena','listo','todos','armar','closet','hoja']){const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#'+({listo:'cita',hoja:'todos'}[v]||v));await p.waitForTimeout(300);
+if(v=='listo')await p.click('[data-pongo]');if(v=='hoja')await p.locator('#grupos [data-hoja]').first().click();await p.waitForTimeout(300);await p.evaluate(src);
+const r=await p.evaluate(()=>axe.run().then(r=>r.violations.map(x=>x.id+' x'+x.nodes.length+' '+x.nodes[0].html.slice(0,110)+' '+x.nodes[0].failureSummary.slice(0,160))));console.log(w,v,JSON.stringify(r));await p.close()}}));await b.close()})()

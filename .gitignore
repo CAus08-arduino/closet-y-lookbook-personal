@@ -1,0 +1,7 @@
+node_modules/
+tmp/
+pruebas/salida/
+# Fotos originales y modelo de recorte: se quedan fuera del repositorio
+fotos/
+.env*
+__pycache__/

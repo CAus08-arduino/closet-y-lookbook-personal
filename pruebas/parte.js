@@ -1,0 +1,4 @@
+process.chdir(require('fs').mkdirSync(__dirname+'/salida',{recursive:true})||__dirname+'/salida');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([320,340,360,375,390,412].map(async w=>{const p=await b.newPage({viewport:{width:w,height:740}});await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);
+const m=await p.evaluate(()=>[...document.querySelectorAll('.loseta .tit')].filter(e=>{const r=document.createRange(),t=e.firstChild;return t.data.split(' ').some((x,i,l)=>{const s=l.slice(0,i).join(' ').length+(i?1:0);r.setStart(t,s);r.setEnd(t,s+x.length);return r.getClientRects().length>1})}).map(e=>e.textContent));
+console.log(w,m.length?'FAIL '+m:'ok',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));if(w==320)await p.screenshot({path:'c320.png'})}));await b.close()})()

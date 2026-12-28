@@ -1,0 +1,1 @@
+module.exports={future:{hoverOnlyWhenSupported:true},content:['./tmp/src.html'],theme:{extend:{colors:{fondo:'#09090b',tarjeta:'#18181b',borde:'#27272a',tenue:'#a1a1aa',verde:'#22c55e',arena:'#d6c5b3',alerta:'#fb7185'},fontFamily:{sans:['"Mona Sans Variable"','system-ui','sans-serif']}}}}
