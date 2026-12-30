@@ -166,7 +166,7 @@ const PRENDAS = [
   ['cargo','pants','Pants cargo beige ligero, cintura elástica','Cargo beige',NEUTRO],
   ['pnegro','pants','Pants negro liso A|X','Negro liso',NEUTRO],
   ['pmarino','pants','Pants A|X azul marino con franja amarilla lateral','Marino y amarillo','amarillo'],
-  ['pcafe','pants','Pants A|X café oscuro monograma','Café monograma',NEUTRO],
+  ['pcafe','pants','Pants A|X gris olivo monograma','Olivo monograma',NEUTRO],
   ['smiley','pants','Pants Adidas negro con carita amarilla','Adidas carita','amarillo'],
   ['carpenter','pants','Pantalón carpenter café claro, costuras a la vista','Carpenter café',NEUTRO],
   ['golden','calzado','Golden Goose blancos, agujetas grises, talón marino','Golden Goose',NEUTRO],
@@ -294,8 +294,8 @@ const veces = n => n === 1 ? '1 vez' : `${n} veces`;
 const es = (id, ...l) => l.includes(id);
 const EVITAR = [
   [l => es(l.arriba,'poloraya','tommy') && l.pants==='pmarino', 'Polo roja con la franja amarilla: demasiados colores fuertes. Cambia a playera blanca.'],
-  [l => l.arriba==='penguin' && l.pants==='pcafe', 'Negro sobre café oscuro se ve apagado y sin contraste. Usa el cargo beige o el pants negro.'],
-  [l => l.arriba==='polomono' && l.pants==='pcafe' && !l.base, 'Monograma negro sobre monograma café se ve pesado. Pon una playera blanca que los separe.'],
+  [l => l.arriba==='penguin' && l.pants==='pcafe', 'La camisa negra apaga el olivo. Usa el cargo beige o el pants negro.'],
+  [l => l.arriba==='polomono' && l.pants==='pcafe' && !l.base, 'Monograma negro sobre monograma olivo se ve pesado. Pon una playera blanca que los separe.'],
   [l => es('hoodie',...l.capas) && es('chmono',...l.capas), 'Los gráficos del hoodie pelean con el monograma de la chamarra. Quédate con una sola.'],
   [l => l.calzado==='lacoste' && l.pants==='pmarino', 'El coral de los Lacoste choca con la franja amarilla. Mejor Golden Goose.'],
   [l => l.arriba==='ckmenta' && l.pants==='pmarino', 'Menta y amarillo compiten. Lleva la menta con el cargo beige.'],
@@ -309,17 +309,20 @@ const BUENA = [
   [l => es('chmono',...l.capas) && l.pants==='pmarino', 'Monograma y franja llaman la atención a la vez. La EA7 negra va mejor.'],
   [l => es('hoodie',...l.capas) && l.arriba==='guess', 'Hoodie y Guess traen gráficos los dos. Cierra el hoodie o usa playera lisa.'],
   [l => es('chmono',...l.capas) && l.pants==='pcafe', 'Dos monogramas de distinto color. Llévala abierta con playera blanca.'],
-  [l => es('ea7',...l.capas) && l.pants==='pcafe', 'Negro con café oscuro es sobrio. Que la playera sea blanca.'],
+  [l => es('ea7',...l.capas) && l.pants==='pcafe', 'Negro con olivo es sobrio. Que la playera sea blanca.'],
   [l => es('chmono',...l.capas) && l.arriba==='penguin', 'Negro sobre negro se pierde. Prueba con una playera blanca debajo.'],
   [l => es(l.arriba,'marino','penguin') && l.pants==='pmarino', 'Oscuro con oscuro: pasa, pero una playera blanca resalta la franja.'],
   [l => l.arriba==='polomono' && l.pants==='pmarino', 'Negro con marino tiene poco contraste. La polo luce más con el cargo beige.'],
-  [l => l.arriba==='marino' && es(l.pants,'pnegro','pcafe'), 'Poco contraste entre marino y el pants. Los tenis claros ayudan.'],
+  [l => es(l.arriba,'poloraya','tommy') && l.pants==='pcafe', 'Rojo con olivo recuerda a Navidad. La polo roja luce más con pants negro.'],
+  [l => es(l.arriba,'cocodrilo','ckmenta') && l.pants==='pcafe', 'Dos verdes distintos se estorban. Con playera blanca el olivo se ve mejor.'],
+  [l => l.arriba==='marino' && l.pants==='pnegro', 'Poco contraste entre marino y el pants. Los tenis claros ayudan.'],
   [l => es('chmono',...l.capas) && l.arriba==='spidey', 'Monograma con portada de cómic es mucho dibujo. La EA7 lisa va mejor.'],
   [l => l.arriba==='spidey' && es(l.pants,'cargo','carpenter'), 'El durazno se parece al tono del pants y se apaga. Con negro resalta.'],
   [l => es(l.arriba,'penguin','polomono') && l.pants==='smiley', 'Arriba de noche y abajo deportivo. Usa el pants negro liso.'],
   [l => es('hoodie',...l.capas) && l.pants==='smiley', 'El hoodie y la carita llaman la atención a la vez. Con pants liso queda mejor.']
 ];
 const EXCELENTE = [
+  [l => l.arriba==='marino' && l.pants==='pcafe', 'Marino con olivo: dos tonos sobrios que siempre combinan.'],
   [l => l.arriba==='spidey' && l.pants==='pnegro', 'El negro deja que la portada del cómic sea lo único que se ve.'],
   [l => l.arriba==='cocodrilo' && l.pants==='carpenter', 'Verde con café claro: tonos de otoño que siempre combinan.'],
   [l => l.arriba==='hilfiger' && l.calzado==='golden', 'El talón marino de los Golden Goose repite las letras.'],
