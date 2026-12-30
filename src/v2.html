@@ -139,7 +139,8 @@ const CATS = {
   arriba:  {t:'Arriba', d:'Polos, playeras y camisa'},
   capa:    {t:'Capas', d:'Chamarras y sudaderas'},
   pants:   {t:'Pants', d:'Abajo'},
-  calzado: {t:'Tenis', d:'Calzado'}
+  calzado: {t:'Tenis', d:'Calzado'},
+  gorra:   {t:'Gorras', d:'Gorras'}
 };
 const RANURAS = ['capa','arriba','pants','calzado'];
 const NEUTRO = null;
@@ -171,7 +172,13 @@ const PRENDAS = [
   ['carpenter','pants','Pantalón carpenter café claro, costuras a la vista','Carpenter café',NEUTRO],
   ['golden','calzado','Golden Goose blancos, agujetas grises, talón marino','Golden Goose',NEUTRO],
   ['on','calzado','On Running crema, cuello negro tipo calcetín','On Running',NEUTRO],
-  ['lacoste','calzado','Lacoste crema con detalles coral','Lacoste coral','coral']
+  ['lacoste','calzado','Lacoste crema con detalles coral','Lacoste coral','coral'],
+  ['nynegra','gorra','Gorra NY negra, logo del mismo tono','NY negra',NEUTRO],
+  ['nystrass','gorra','Gorra NY negra con pedrería','NY pedrería',NEUTRO],
+  ['thirtyone','gorra','Gorra Thirty One negra, visera gris desgastada','Thirty One gris',NEUTRO],
+  ['gotica','gorra','Gorra Thirty One negra, letras góticas y flores plateadas','Thirty One gótica',NEUTRO],
+  ['estrella','gorra','Gorra LA negra con estrella naranja','LA naranja','naranja'],
+  ['backpack','gorra','Gorra Backpack Boyz roja, visera negra','Backpack Boyz','rojo']
 ].map(([id,cat,nombre,corto,fam]) => ({id,cat,nombre,corto,fam}));
 
 // Para qué tipo de día sirve cada prenda
@@ -204,7 +211,13 @@ const PARA = {
   carpenter:['fresco frio diario noche','Café, comida o cena casual.'],
   golden:['calor fresco frio diario noche','Día seco, de la comida a la cena. Evita la lluvia.'],
   on:['calor fresco frio diario','Día de mucho caminar o de viaje.'],
-  lacoste:['calor fresco diario','Día soleado y seco, plan casual.']
+  lacoste:['calor fresco diario','Día soleado y seco, plan casual.'],
+  nynegra:['calor fresco frio diario noche','La más fácil: va con todo, hasta con polo.'],
+  nystrass:['fresco noche','Fiesta o concierto. De día brilla de más.'],
+  thirtyone:['calor fresco frio diario','Diario, con playera lisa.'],
+  gotica:['fresco frio noche diario','Concierto o noche con ropa oscura.'],
+  estrella:['calor fresco diario','Paseo o café. Luce con beige y café.'],
+  backpack:['calor fresco diario noche','Que sea el único rojo; lo demás, blanco y negro.']
 };
 const diasDe = p => PARA[p.id] ? PARA[p.id][0].split(' ') : p.dias || [];
 const lista = a => a.map((k,i) => i ? DIAS[k].toLowerCase() : DIAS[k]).join(', ');
@@ -256,12 +269,13 @@ const SILUETA = {
   arriba:'M35 12 8 27l9 24 12-5v42h42V46l12 5 9-24-27-15c-3 7-8 10-15 10s-12-3-15-10Z',
   capa:'M36 9 18 18 6 74l12 4 8-30v42h48V48l8 30 12-4-12-56-18-9-14 8ZM50 17v73',
   pants:'M27 6h46l6 88H56l-6-60-6 60H21Z',
-  calzado:'M10 34h22l22 22 28 7c7 2 9 7 9 15H10Z'
+  calzado:'M10 34h22l22 22 28 7c7 2 9 7 9 15H10Z',
+  gorra:'M16 62c0-26 14-42 34-42s34 16 34 42c4 6 6 12 6 18-24-7-56-7-80 0 0-6 2-12 6-18Z'
 };
 
 /* ───────── Estado guardado ───────── */
 const CLAVE = 'miCloset.v1', CF = 'miCloset.foto.';
-const db = {propias:[], quitadas:[], fav:[], usos:{}, looks:[], hoy:null, armar:{capas:[],arriba:'axblanca',pants:'cargo',calzado:'golden',base:false}, borrador:{}};
+const db = {propias:[], quitadas:[], fav:[], usos:{}, looks:[], hoy:null, armar:{capas:[],arriba:'axblanca',pants:'cargo',calzado:'golden',gorra:'',base:false}, borrador:{}};
 try { Object.assign(db, JSON.parse(localStorage.getItem(CLAVE)) || {}); } catch {}
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(db)); return true; } catch { aviso('No se pudo guardar: el navegador no tiene espacio o bloquea el almacenamiento.'); return false; } };
 const fotos = {};
@@ -277,8 +291,9 @@ try {
 const todas = () => [...PRENDAS.filter(p => !db.quitadas.includes(p.id)), ...db.propias];
 const prenda = id => todas().find(p => p.id === id);
 const deCat = c => todas().filter(p => p.cat === c);
-const idsDe = o => [...o.capas, o.arriba, o.pants, o.calzado];
-const outfits = () => [...OUTFITS, ...db.looks].filter(o => idsDe(o).every(prenda));
+const idsDe = o => [...(o.gorra ? [o.gorra] : []), ...o.capas, o.arriba, o.pants, o.calzado];
+// La gorra es opcional: si la eliminas, el look se queda sin ella
+const outfits = () => [...OUTFITS, ...db.looks].map(o => o.gorra && !prenda(o.gorra) ? {...o, gorra:''} : o).filter(o => idsDe(o).every(prenda));
 const outfit = id => outfits().find(o => o.id === id);
 const fecha = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const usos = id => db.usos[id] || [];
@@ -300,7 +315,9 @@ const EVITAR = [
   [l => l.calzado==='lacoste' && l.pants==='pmarino', 'El coral de los Lacoste choca con la franja amarilla. Mejor Golden Goose.'],
   [l => l.arriba==='ckmenta' && l.pants==='pmarino', 'Menta y amarillo compiten. Lleva la menta con el cargo beige.'],
   [l => es('hoodie',...l.capas) && l.arriba==='spidey', 'Los gráficos del hoodie tapan la portada del cómic. Lleva la Spider-Man sola o con la EA7.'],
-  [l => l.arriba==='spidey' && l.pants==='smiley', 'Spider-Man arriba y carita abajo: dos dibujos que compiten. Mejor pants negro liso.']
+  [l => l.arriba==='spidey' && l.pants==='smiley', 'Spider-Man arriba y carita abajo: dos dibujos que compiten. Mejor pants negro liso.'],
+  [l => es(l.gorra,'backpack','gotica','thirtyone') && l.arriba==='spidey', 'Gorra con letras y portada de cómic: demasiado dibujo junto. Usa la NY negra.'],
+  [l => es(l.gorra,'backpack','gotica') && es('hoodie',...l.capas), 'Las letras de la gorra pelean con los gráficos del hoodie. Usa la NY negra.']
 ];
 const BUENA = [
   [l => l.capas.length > 1, 'Dos capas abultan. Funciona con frío; si no, deja una.'],
@@ -319,9 +336,15 @@ const BUENA = [
   [l => es('chmono',...l.capas) && l.arriba==='spidey', 'Monograma con portada de cómic es mucho dibujo. La EA7 lisa va mejor.'],
   [l => l.arriba==='spidey' && es(l.pants,'cargo','carpenter'), 'El durazno se parece al tono del pants y se apaga. Con negro resalta.'],
   [l => es(l.arriba,'penguin','polomono') && l.pants==='smiley', 'Arriba de noche y abajo deportivo. Usa el pants negro liso.'],
-  [l => es('hoodie',...l.capas) && l.pants==='smiley', 'El hoodie y la carita llaman la atención a la vez. Con pants liso queda mejor.']
+  [l => es('hoodie',...l.capas) && l.pants==='smiley', 'El hoodie y la carita llaman la atención a la vez. Con pants liso queda mejor.'],
+  [l => l.gorra && l.gorra!=='nynegra' && PRENDAS.some(p => p.id===l.gorra) && es(l.arriba,'poloraya','poloblanca','polomono','penguin','tommy'), 'Con polo o camisa, mejor una gorra lisa. Prueba la NY negra o ve sin gorra.'],
+  [l => l.gorra==='nystrass' && es('chmono',...l.capas), 'Pedrería y monograma brillan a la vez. Deja uno de los dos.'],
+  [l => es(l.gorra,'backpack','gotica') && l.pants==='smiley', 'La gorra y la carita llaman la atención a la vez. Con pants liso queda mejor.']
 ];
 const EXCELENTE = [
+  [l => l.gorra==='estrella' && es(l.pants,'carpenter','cargo'), 'El naranja de la gorra se lleva con el tono del pants. No sumes otro color.'],
+  [l => l.gorra==='backpack', 'La gorra es el único rojo. Lo demás se queda neutro.'],
+  [l => l.gorra==='nystrass', 'La pedrería pone el brillo; con ropa lisa no hace falta más.'],
   [l => l.arriba==='marino' && l.pants==='pcafe', 'Marino con olivo: dos tonos sobrios que siempre combinan.'],
   [l => l.arriba==='spidey' && l.pants==='pnegro', 'El negro deja que la portada del cómic sea lo único que se ve.'],
   [l => l.arriba==='cocodrilo' && l.pants==='carpenter', 'Verde con café claro: tonos de otoño que siempre combinan.'],
@@ -334,7 +357,7 @@ const EXCELENTE = [
   [l => es('hoodie',...l.capas), 'El hoodie es la pieza fuerte. Lo demás, callado.'],
   [l => l.arriba==='marino' && l.calzado==='golden', 'El talón marino de los Golden Goose repite la playera.']
 ];
-const COLOR_TXT = {durazno:'el durazno', rojo:'el rojo', azul:'el azul', coral:'el coral', menta:'el menta', verde:'el verde', amarillo:'el amarillo'};
+const COLOR_TXT = {naranja:'el naranja', durazno:'el durazno', rojo:'el rojo', azul:'el azul', coral:'el coral', menta:'el menta', verde:'el verde', amarillo:'el amarillo'};
 function evaluar(l) {
   const falta = ['arriba','pants','calzado'].find(r => !prenda(l[r]));
   if (falta) return {n:'Incompleto', tip:`Falta elegir ${ {arriba:'la parte de arriba',pants:'el pants',calzado:'los tenis'}[falta] }.`};
@@ -349,6 +372,7 @@ function evaluar(l) {
 }
 // Cambio de una sola prenda que lleva el look a Excelente
 function arreglo(l) {
+  if (l.gorra) { const n = {...l, gorra:''}; if (evaluar(n).n === 'Excelente') return {l:n, t:'Quitar la gorra'}; }
   if (l.capas.length > 1) for (const c of l.capas) { const n = {...l, capas:[c]}; if (evaluar(n).n === 'Excelente') return {l:n, t:`Dejar solo ${prenda(c).corto}`}; }
   for (const r of ['arriba','calzado','pants']) for (const p of deCat(r)) {
     const n = {...l, [r]:p.id}; if (evaluar(n).n === 'Excelente') return {l:n, t:`Cambiar a ${p.corto}`};
@@ -705,7 +729,7 @@ Su ropa actual (id | categoría | nombre):
 ${todas().map(p => `${p.id} | ${p.cat} | ${p.nombre}`).join('\n')}
 
 Contesta solo con un objeto JSON:
-{"es_prenda": true si se ve ropa o calzado de una de las categorías, si no false,
+{"es_prenda": true si se ve ropa, gorra o calzado de una de las categorías, si no false,
 "nombre": "tipo, marca si se lee y color, máximo 50 letras. Ej: Playera Puma gris con logo negro",
 "corto": "máximo 18 letras. Ej: Puma gris",
 "categoria": ${Object.entries(CATS).map(([k,c]) => `"${k}" (${c.t})`).join(' | ')},
@@ -714,7 +738,7 @@ Contesta solo con un objeto JSON:
 "planes": de 2 a 5, del mejor al menos claro, de ${Object.entries(PLANES).map(([k,t]) => `"${k}" (${t})`).join(', ')},
 "nota": "una frase de máximo 60 letras: cuándo conviene usarla",
 "contorno": de 30 a 60 puntos [x,y] que siguen la orilla visible de esa sola prenda, en orden, con x y y de 0 a 1000 (0,0 es arriba a la izquierda; 1000,1000 abajo a la derecha). Incluye mangas; en pants marca el hueco entre las piernas. No incluyas ganchos, manos, muebles ni otra ropa,
-"looks": 3 outfits con la prenda nueva y su ropa actual: {"capa": id de categoría capa o "", "arriba": id, "pants": id, "calzado": id, "plan": un plan, "mas": 1 o 2 planes más, "nombre": "máximo 26 letras", "cuando": "momento concreto, máximo 45 letras. Ej: Cena en terraza, desde las 8", "tip": "consejo de máximo 70 letras"}}
+"looks": 3 outfits con la prenda nueva y su ropa actual: {"capa": id de categoría capa o "", "arriba": id, "pants": id, "calzado": id, "gorra": id de categoría gorra o "" (en cena o cita elegante, ""), "plan": un plan, "mas": 1 o 2 planes más, "nombre": "máximo 26 letras", "cuando": "momento concreto, máximo 45 letras. Ej: Cena en terraza, desde las 8", "tip": "consejo de máximo 70 letras"}}
 
 En los looks escribe "nueva" en el lugar de la prenda nueva; ella va en todos. Un solo color fuerte por look, sobre base neutra. No juntes dos prendas con dibujos o logos grandes. Varía los planes.`;
 const txt = (t, n) => typeof t === 'string' ? t.replace(/\s+/g,' ').trim().slice(0, n) : '';
@@ -751,8 +775,8 @@ function validos(r) {
   const N = {id:'nueva', cat:r.cat, nombre:r.nombre, corto:r.corto, color:r.color, fam:COLORES[r.color][1], dias:r.dias, planes:r.planes}, ya = new Set(outfits().map(firma)), sal = [];
   db.propias.push(N);
   try { for (const l of r.looks) {
-    const o = {capas:l.capa ? [l.capa] : [], arriba:l.arriba, pants:l.pants, calzado:l.calzado, base:false}; if (r.cat === 'capa') o.capas = ['nueva']; else o[r.cat] = 'nueva';
-    if (![...o.capas.map(i => [i,'capa']), ...['arriba','pants','calzado'].map(k => [o[k],k])].every(([i,k]) => prenda(i)?.cat === k) || !Object.hasOwn(PLANES, l.plan)) continue;
+    const o = {capas:l.capa ? [l.capa] : [], arriba:l.arriba, pants:l.pants, calzado:l.calzado, gorra:l.gorra || '', base:false}; if (r.cat === 'capa') o.capas = ['nueva']; else o[r.cat] = 'nueva';
+    if (![...(o.gorra ? [[o.gorra,'gorra']] : []), ...o.capas.map(i => [i,'capa']), ...['arriba','pants','calzado'].map(k => [o[k],k])].every(([i,k]) => prenda(i)?.cat === k) || !Object.hasOwn(PLANES, l.plan)) continue;
     const v = evaluar(o); if (v.n === 'Evitar' || ya.has(firma(o))) continue; ya.add(firma(o));
     const mas = (Array.isArray(l.mas) ? l.mas : []).filter(k => Object.hasOwn(PLANES, k) && k !== l.plan).slice(0,2), noche = ['cena','cita','concierto','fiesta'].includes(l.plan);
     sal.push({...o, propio:true, nombre:txt(l.nombre, 32) || r.corto, plan:l.plan, mas, cuando:txt(l.cuando, 60), tags:[noche ? 'noche' : 'dia', 'casual', ...(o.capas.length ? ['capas'] : [])], tip:txt(l.tip, 100) || v.tip});
@@ -771,7 +795,7 @@ $('form').onsubmit = e => {
   if (foto) { try { localStorage.setItem(CF+id, foto); } catch { return fallo('No cabe otra foto en este navegador. Quita alguna de tus fotos e inténtalo de nuevo.'); } fotos[id] = foto; }
   const p = {id, cat, nombre, corto:r && nombre === r.nombre ? r.corto : nombre, color, fam:COLORES[color][1], dias:marcados('p-dias'), planes:marcados('p-planes'), nota:r?.nota || ''};
   if (r) p.planes.sort((a,b) => (r.planes.indexOf(a)+99)%99 - (r.planes.indexOf(b)+99)%99);
-  const cambia = i => i === 'nueva' ? id : i, looks = (r && cat === r.cat && alta.looks || []).map((o,i) => ({...o, id:'l'+Date.now().toString(36)+i, capas:o.capas.map(cambia), arriba:cambia(o.arriba), pants:cambia(o.pants), calzado:cambia(o.calzado)}));
+  const cambia = i => i === 'nueva' ? id : i, looks = (r && cat === r.cat && alta.looks || []).map((o,i) => ({...o, id:'l'+Date.now().toString(36)+i, capas:o.capas.map(cambia), gorra:o.gorra ? cambia(o.gorra) : '', arriba:cambia(o.arriba), pants:cambia(o.pants), calzado:cambia(o.calzado)}));
   db.propias.push(p); db.looks.push(...looks);
   if (!guardar()) { db.propias.pop(); db.looks.splice(db.looks.length-looks.length); delete fotos[id]; try { localStorage.removeItem(CF+id); } catch {} return fallo('No se pudo guardar: el navegador no tiene espacio.'); }
   $('dlg').close(); dia = null; pintaCloset(); aviso(`${p.corto} ya está en tu clóset${looks.length ? ` con ${looks.length === 1 ? '1 look' : looks.length + ' looks'}` : ''}.`); if (r) setTimeout(() => hojaPrenda(id), 250);

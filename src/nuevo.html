@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi clóset</title>
-<meta name="claude:search" content="Clóset y lookbook personal en español. Al abrir pregunta a dónde vas y muestra ocho planes: cena, cita, comida familiar, café, paseo, viaje, concierto y fiesta. Cada plan abre outfits de hombre como cartas que se deslizan para pedir otra o ponérsela. Trae outfit aleatorio con ruleta, probador donde se gira cada prenda con reglas de estilo y un perchero con el inventario; al agregar una prenda, reconoce la foto y propone planes y looks.">
+<meta name="claude:search" content="Clóset y lookbook personal en español. Al abrir pregunta a dónde vas y muestra ocho planes: cena, cita, comida familiar, café, paseo, viaje, concierto y fiesta. Cada plan abre outfits de hombre como cartas que se deslizan para pedir otra o ponérsela. Trae outfit aleatorio con ruleta, probador donde se gira cada prenda con reglas de estilo y un perchero con el inventario, gorras incluidas; al agregar una prenda, reconoce la foto y propone planes y looks.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi clóset">
 <meta name="theme-color" content="#09090b">
@@ -128,6 +128,7 @@ const PLAN_DE = {
   chmono:'cita fiesta cena concierto', hoodie:'viaje concierto cafe', ea7:'viaje concierto fiesta paseo',
   cargo:'cafe paseo comida viaje cena concierto', pnegro:'cena cita fiesta concierto comida cafe', pmarino:'paseo viaje cafe comida concierto', pcafe:'cita cafe comida viaje cena',
   smiley:'paseo viaje concierto cafe', carpenter:'cafe comida cena cita paseo viaje',
+  nynegra:'paseo viaje cafe concierto comida', nystrass:'fiesta concierto cita', thirtyone:'paseo cafe viaje concierto', gotica:'concierto fiesta cafe', estrella:'cafe paseo viaje', backpack:'concierto paseo fiesta',
   golden:'cena cita comida cafe concierto fiesta paseo', on:'paseo viaje cafe concierto fiesta comida', lacoste:'paseo cafe comida concierto'
 };
 const planesDe = p => {
@@ -145,6 +146,7 @@ function planesLook(o) {
 const y = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' y ' + a.at(-1);
 const tambien = o => y(planesLook(o).slice(1).map(k => PLANES[k].toLowerCase()));
 
+const GORRA_DE = {o01:'estrella', o03:'nynegra', o07:'nynegra', o08:'nynegra', o09:'nystrass', o14:'thirtyone', o16:'nynegra', o20:'thirtyone', o22:'thirtyone', o29:'estrella', o30:'nynegra', o33:'thirtyone', o35:'nynegra', o36:'nynegra', o39:'backpack', o40:'backpack', o41:'gotica', o42:'gotica', o43:'nystrass', o44:'estrella'};
 // id, nombre, capa, arriba, pants, tenis, etiquetas, plan, cuándo exactamente, también para, consejo
 const OUTFITS = [
   ['o01','Blanco y beige','','axblanca','cargo','golden','dia casual','cafe','Desayuno o café con amigos, por la mañana','paseo','Deja la playera por fuera; el logo ya da textura.'],
@@ -184,8 +186,14 @@ const OUTFITS = [
   ['o35','Carretera cómoda','ea7','hilfiger','smiley','on','dia urbano capas','viaje','Vuelo temprano o carretera larga','concierto','Negro con blanco al centro; el pants no aprieta sentado.'],
   ['o36','Marino en las letras','','hilfiger','pmarino','golden','dia casual','paseo','Partido o plan deportivo de fin de semana','viaje cafe','Las letras marino son del mismo tono que el pants.'],
   ['o37','Marino y café','','marino','carpenter','golden','dia casual','cena','Cena en casa de amigos','comida cita','Marino con café claro se ve arreglado sin esfuerzo.'],
-  ['o38','Spider-Man con EA7','ea7','spidey','pnegro','on','noche urbano capas','fiesta','Fiesta en casa de amigos','concierto','Chamarra abierta para enmarcar la portada.']
-].map(([id,nombre,c,arriba,pants,calzado,tags,plan,cuando,mas,tip]) => ({id,nombre,capas:c?[c]:[],arriba,pants,calzado,tags:tags.split(' '),plan,cuando,mas:mas.split(' '),tip}));
+  ['o38','Spider-Man con EA7','ea7','spidey','pnegro','on','noche urbano capas','fiesta','Fiesta en casa de amigos','concierto','Chamarra abierta para enmarcar la portada.'],
+  ['o39','Gorra roja al frente','','axblanca','pnegro','on','noche urbano','concierto','Concierto de rap o reguetón, de pie','fiesta','La gorra es el único rojo; blanco y negro la dejan mandar.'],
+  ['o40','Rojo sobre beige','','ckmono','cargo','golden','dia urbano','paseo','Tianguis, plaza o cancha con amigos','cafe concierto','Playera por fuera y nada más de color.'],
+  ['o41','Gótica con EA7','ea7','axblanca','pnegro','golden','noche urbano capas','fiesta','Fiesta en azotea o bar con música','concierto','Las flores plateadas de la visera brillan sobre el negro.'],
+  ['o42','Marino y olivo','','marino','pcafe','golden','dia urbano','cafe','Café por la tarde y vuelta a tiendas','concierto','Playera lisa para que se lean las letras góticas.'],
+  ['o43','Pedrería de noche','','ckmono','pnegro','golden','noche urbano','fiesta','Antro o cumpleaños de noche','concierto','La pedrería es la joya; no sumes otro brillo.'],
+  ['o44','LA con carpenter','','axblanca','carpenter','on','dia casual','paseo','Paseo largo de fin de semana','cafe viaje','El naranja de la gorra y el café del pants son vecinos.']
+].map(([id,nombre,c,arriba,pants,calzado,tags,plan,cuando,mas,tip]) => ({id,nombre,gorra:GORRA_DE[id] || '',capas:c?[c]:[],arriba,pants,calzado,tags:tags.split(' '),plan,cuando,mas:mas.split(' '),tip}));
 
 /*%COLORES%*/
 /* ───────── Piezas visuales ───────── */
@@ -199,7 +207,7 @@ const escena = o => ESCENAS[planesLook(o)[0]] || ESCENAS.cafe;
 const nombres = o => idsDe(o).map(i => prenda(i)?.nombre).filter(Boolean).join('; ');
 function ropa(o) {
   const pz = (id, c) => { const p = prenda(id); return p ? `<div class="pz ${c}">${imagen(p)}</div>` : ''; };
-  return `<div class="ropa ${o.capas.length ? 'con-capa' : ''}">${pz(o.pants,'pants')}${pz(o.arriba,'arriba')}${o.capas.map((c,i) => pz(c, i ? 'capa2' : 'capa')).join('')}${pz(o.calzado,'calzado')}</div>`;
+  return `<div class="ropa ${o.capas.length ? 'con-capa' : ''} ${o.gorra ? 'con-gorra' : ''}">${pz(o.gorra,'gorra')}${pz(o.pants,'pants')}${pz(o.arriba,'arriba')}${o.capas.map((c,i) => pz(c, i ? 'capa2' : 'capa')).join('')}${pz(o.calzado,'calzado')}</div>`;
 }
 const cuadro = (o, c='') => `<div class="cuadro ${c}" role="img" aria-label="${esc(nombres(o))}"><div class="esc" style="background-image:url(${escena(o)})"></div>${ropa(o)}</div>`;
 const titulo = o => PLANES[planesLook(o)[0]] || 'Look propio';
@@ -210,8 +218,8 @@ const botonUso = (o, c='') => { const h = usadoHoy(o.id); return `<button data-u
 
 /*%AVISO%*/
 /* ───────── Inicio ───────── */
-const LIMPIO = {pants:null, calzado:null, tag:null, clima:null, prenda:null, fav:false}, filtro = {...LIMPIO};
-const pasa = o => (!filtro.pants || o.pants === filtro.pants) && (!filtro.calzado || o.calzado === filtro.calzado) && (!filtro.tag || o.tags.includes(filtro.tag)) && (!filtro.clima || diasLook(o).includes(filtro.clima)) && (!filtro.prenda || idsDe(o).includes(filtro.prenda)) && (!filtro.fav || esFav(o));
+const LIMPIO = {gorra:null, pants:null, calzado:null, tag:null, clima:null, prenda:null, fav:false}, filtro = {...LIMPIO};
+const pasa = o => (!filtro.gorra || o.gorra === filtro.gorra) && (!filtro.pants || o.pants === filtro.pants) && (!filtro.calzado || o.calzado === filtro.calzado) && (!filtro.tag || o.tags.includes(filtro.tag)) && (!filtro.clima || diasLook(o).includes(filtro.clima)) && (!filtro.prenda || idsDe(o).includes(filtro.prenda)) && (!filtro.fav || esFav(o));
 const CARA = {cena:'penguin', cita:'tommy', comida:'poloraya', cafe:'cocodrilo', paseo:'ckmenta', viaje:'hoodie', concierto:'spidey', fiesta:'chmono'};
 const EL = {cena:'la cena', cita:'la cita', comida:'la comida', cafe:'el café', paseo:'el paseo', viaje:'el viaje', concierto:'el concierto', fiesta:'la fiesta'};
 const para = k => outfits().filter(o => planesLook(o).includes(k) && evaluar(o).n !== 'Evitar');
@@ -362,7 +370,7 @@ function tarjeta(o) {
 function pintaLista() {
   const os = outfits(), mini = (p, k) => `<button class="mini" data-f="${k}" data-v="${p.id}" aria-pressed="${filtro[k] === p.id}"><span class="foto">${imagen(p)}</span>${esc(p.corto || p.nombre)}</button>`;
   const usa = k => deCat(k).filter(p => os.some(o => o[k] === p.id)), raya = '<span class="mx-1 w-px shrink-0 bg-borde" aria-hidden="true"></span>';
-  $('f-prendas').innerHTML = usa('pants').map(p => mini(p,'pants')).join('') + raya + usa('calzado').map(p => mini(p,'calzado')).join('');
+  $('f-prendas').innerHTML = usa('pants').map(p => mini(p,'pants')).join('') + raya + usa('calzado').map(p => mini(p,'calzado')).join('') + (usa('gorra').length ? raya : '') + usa('gorra').map(p => mini(p,'gorra')).join('');
   const chip = (k,v,t) => `<button class="chip" data-f="${k}" data-v="${v}" aria-pressed="${filtro[k] === v}">${t}</button>`;
   $('f-ocasion').innerHTML = `<button class="chip" data-f="fav" aria-pressed="${filtro.fav}">${ico('corazon')}Favoritos</button>` + CLIMA.map(k => chip('clima',k,DIAS[k])).join('') + raya + Object.entries(TAGS).map(([k,t]) => chip('tag',k,t)).join('');
   $('grupos').innerHTML = deCat('pants').map(p => {
@@ -469,17 +477,17 @@ hoja.addEventListener('click', e => { if (e.target === hoja) cierraHoja(); });
 }
 
 /* ───────── Armar look: gira cada prenda ───────── */
-const FILAS = ['arriba','pants','calzado'], NOM = {arriba:'parte de arriba', pants:'pants', calzado:'tenis'};
+const FILAS = ['arriba','pants','calzado'], RIELES = ['gorra',...FILAS], NOM = {gorra:'gorra', arriba:'parte de arriba', pants:'pants', calzado:'tenis'};
 function sanea() {
   const a = db.armar; a.capas = (a.capas || []).filter(prenda);
   for (const r of FILAS) if (!prenda(a[r])) a[r] = deCat(r)[0]?.id || null;
-  a.base = !!a.base && a.arriba === 'polomono';
+  a.gorra = prenda(a.gorra) ? a.gorra : ''; a.base = !!a.base && a.arriba === 'polomono';
 }
 const TINTA = {Excelente:'text-[#4ade80]', Buena:'text-arena', Evitar:'text-alerta', Incompleto:'text-tenue'};
 function pintaArmar() {
   sanea();
-  $('rieles').innerHTML = FILAS.map(r => `<div class="riel ${r}" data-riel="${r}" role="group" aria-label="${NOM[r]}">
-    <div class="tira fila" tabindex="0" role="region" aria-label="Desliza para cambiar ${NOM[r]}">${deCat(r).map(p => `<div class="item" data-i="${p.id}"><div>${imagen(p)}</div><span class="mal">${ico('ojo','h-4 w-4')}</span></div>`).join('') || `<p class="m-auto text-zinc-200">No tienes ${NOM[r]}. Agrégala en Mi clóset.</p>`}</div>
+  $('rieles').innerHTML = RIELES.map(r => `<div class="riel ${r}" data-riel="${r}" role="group" aria-label="${NOM[r]}">
+    <div class="tira fila" tabindex="0" role="region" aria-label="Desliza para cambiar ${NOM[r]}">${r === 'gorra' ? '<div class="item" data-i=""><div class="sin"><span>Sin gorra</span></div></div>' : ''}${deCat(r).map(p => `<div class="item" data-i="${p.id}"><div>${imagen(p)}</div><span class="mal">${ico('ojo','h-4 w-4')}</span></div>`).join('') || `<p class="m-auto text-zinc-200">No tienes ${NOM[r]}. Agrégala en Mi clóset.</p>`}</div>
     <button class="gira left-2" data-gira="-1" aria-label="${NOM[r]} anterior">${ico('izq')}</button><button class="gira right-2" data-gira="1" aria-label="${NOM[r]} siguiente">${ico('der')}</button></div>`).join('') + '<div id="puestas" aria-hidden="true"></div>';
   $$('.riel').forEach(r => { const t = r.firstElementChild; t.addEventListener('scroll', () => alGirar(r), {passive:true}); });
   acomoda(false); veredicto();
@@ -494,11 +502,11 @@ function alGirar(r) {
   const t = r.firstElementChild, c = r.dataset.riel; requestAnimationFrame(() => escala(t));
   clearTimeout(listo[c]); listo[c] = setTimeout(() => {
     const id = t.children[Math.round(t.scrollLeft / paso(t))]?.dataset.i;
-    if (id && id !== db.armar[c]) { db.armar[c] = id; sanea(); guardar(); veredicto(); }
+    if (id !== undefined && id !== (db.armar[c] || '') && (id || c === 'gorra')) { db.armar[c] = id; sanea(); guardar(); veredicto(); }
   }, 80);
 }
 function acomoda(suave = true) {
-  FILAS.forEach(c => { const t = document.querySelector(`[data-riel=${c}] .tira`); if (!t) return; const i = deCat(c).findIndex(p => p.id === db.armar[c]); if (i < 0) return;
+  RIELES.forEach(c => { const t = document.querySelector(`[data-riel=${c}] .tira`); if (!t) return; const i = [...t.children].findIndex(e => e.dataset.i === (db.armar[c] || '')); if (i < 0) return;
     t.scrollTo({left:i*paso(t), behavior:suave && !quieto.matches ? 'smooth' : 'instant'}); escala(t); });
 }
 let puestas = '';
@@ -523,7 +531,7 @@ function veredicto() {
   $$('.item').forEach(e => { const c = e.closest('.riel').dataset.riel, id = e.dataset.i; e.classList.toggle('choca', id !== a[c] && evaluar({...a, [c]:id}).n === 'Evitar'); });
   $('guardar-look').disabled = v.n === 'Incompleto';
 }
-const firma = o => [...o.capas].sort().join('+') + '|' + o.arriba + '|' + o.pants + '|' + o.calzado + '|' + !!o.base;
+const firma = o => [...o.capas].sort().join('+') + '|' + o.arriba + '|' + o.pants + '|' + o.calzado + '|' + !!o.base + (o.gorra ? '|' + o.gorra : '');
 
 /* ───────── Clóset: el perchero ───────── */
 let dia = null;
@@ -531,10 +539,10 @@ function pintaCloset() {
   const ts = todas();
   $('resumen').textContent = `${ts.length} prendas, ${outfits().length} looks. Toca una para ver a dónde llevarla.`;
   $('f-dias').innerHTML = Object.entries(DIAS).map(([k,t]) => `<button class="chip" data-dia="${k}" aria-pressed="${dia === k}">${t}</button>`).join('');
-  $('inventario').innerHTML = ['arriba','capa','pants','calzado'].map(c => {
+  $('inventario').innerHTML = ['gorra','arriba','capa','pants','calzado'].map(c => {
     const l = deCat(c).filter(p => !dia || diasDe(p).includes(dia)); if (dia && !l.length) return '';
     return `<section class="mb-10"><div class="mb-3 flex items-baseline justify-between gap-4"><h2 class="tit text-[1.5rem]">${CATS[c].t}</h2><p class="tabular-nums text-tenue">${l.length}</p></div>
-      ${l.length ? `<div class="barra ${c}"><div class="fila perchas" data-perchas>${l.map(p => `<button class="percha" data-prenda="${p.id}">${c === 'calzado' ? '' : '<svg class="gancho" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 33V20c0-3 7-4 7-10a7 7 0 1 0-14 0" fill="none" stroke="#c9c4bc" stroke-width="2.500" stroke-linecap="round"/></svg>'}<span class="cuelga">${imagen(p)}</span><span class="rotulo"><b>${esc(p.corto || p.nombre)}</b>${planesDe(p).length ? `<span>${planesDe(p).slice(0,2).map((k,i) => i ? PLANES[k].toLowerCase() : PLANES[k]).join(', ')}</span>` : ''}</span></button>`).join('')}</div></div>` : '<p class="text-tenue">Vacío. Agrega una prenda para usarla en Armar look.</p>'}</section>`;
+      ${l.length ? `<div class="barra ${c === 'gorra' ? 'calzado gorra' : c}"><div class="fila perchas" data-perchas>${l.map(p => `<button class="percha" data-prenda="${p.id}">${c === 'calzado' || c === 'gorra' ? '' : '<svg class="gancho" viewBox="0 0 60 34" aria-hidden="true"><path d="M30 33V20c0-3 7-4 7-10a7 7 0 1 0-14 0" fill="none" stroke="#c9c4bc" stroke-width="2.500" stroke-linecap="round"/></svg>'}<span class="cuelga">${imagen(p)}</span><span class="rotulo"><b>${esc(p.corto || p.nombre)}</b>${planesDe(p).length ? `<span>${planesDe(p).slice(0,2).map((k,i) => i ? PLANES[k].toLowerCase() : PLANES[k]).join(', ')}</span>` : ''}</span></button>`).join('')}</div></div>` : '<p class="text-tenue">Vacío. Agrega una prenda para usarla en Armar look.</p>'}</section>`;
   }).join('');
   $$('[data-perchas]').forEach(meceAlDeslizar);
   $('restaurar').hidden = !db.quitadas.length;
@@ -598,12 +606,12 @@ document.addEventListener('click', e => {
   else if ('cambio' in d) { const o = enTurno(); if (mazoPlan.nuevo) db.usos[o.id] = usos(o.id).filter(x => x !== fecha()); db.puesto = mazoPlan.antes; guardar(); mazoPlan.hecho = false; mandos(); refoco('[data-otra]'); }
   else if (d.hoja) viaja('plano', !hoja.open && (b.querySelector('.cuadro') || b.matches('.loseta') && b), () => hojaLook(d.hoja), () => $('hoja-c').querySelector('.cuadro'));
   else if (d.prenda) viaja('pieza', !hoja.open && b.querySelector('.cuelga > *'), () => hojaPrenda(d.prenda), () => $('hoja-c').querySelector('.pz.sola > *'));
-  else if (d.abrir) { const o = outfit(d.abrir); db.armar = {capas:[...o.capas], arriba:o.arriba, pants:o.pants, calzado:o.calzado, base:!!o.base}; guardar(); location.hash = 'armar'; }
+  else if (d.abrir) { const o = outfit(d.abrir); db.armar = {capas:[...o.capas], arriba:o.arriba, pants:o.pants, calzado:o.calzado, gorra:o.gorra || '', base:!!o.base}; guardar(); location.hash = 'armar'; }
   else if (d.borraLook) {
     const i = db.looks.findIndex(o => o.id === d.borraLook), [o] = db.looks.splice(i,1); guardar(); ir();
     aviso('Look eliminado.', 'Deshacer', () => { db.looks.splice(i,0,o); guardar(); ir(); });
   } else if (d.f) { if (d.f === 'fav') filtro.fav = !filtro.fav; else filtro[d.f] = filtro[d.f] === d.v ? null : d.v; aplicaFiltro(); }
-  else if (d.gira) { const r = b.closest('.riel'), t = r.firstElementChild, n = t.children.length, i = deCat(r.dataset.riel).findIndex(p => p.id === db.armar[r.dataset.riel]), j = (i + +d.gira + n) % n; db.armar[r.dataset.riel] = t.children[j].dataset.i; sanea(); guardar(); t.scrollTo({left:j*paso(t), behavior:quieto.matches || Math.abs(j-i) > 1 ? 'instant' : 'smooth'}); veredicto(); }
+  else if (d.gira) { const r = b.closest('.riel'), t = r.firstElementChild, n = t.children.length, i = [...t.children].findIndex(e => e.dataset.i === (db.armar[r.dataset.riel] || '')), j = (i + +d.gira + n) % n; db.armar[r.dataset.riel] = t.children[j].dataset.i; sanea(); guardar(); t.scrollTo({left:j*paso(t), behavior:quieto.matches || Math.abs(j-i) > 1 ? 'instant' : 'smooth'}); veredicto(); }
   else if ('capa' in d) { const a = db.armar; a.capas = !d.capa ? [] : a.capas.includes(d.capa) ? a.capas.filter(x => x !== d.capa) : [...a.capas, d.capa].slice(-2); guardar(); const s = $('capas').scrollLeft; veredicto(); $('capas').scrollLeft = s; refoco(`[data-capa="${d.capa}"]`); }
   else if ('fix' in d) { const f = arreglo(db.armar); if (f) { db.armar = f.l; guardar(); acomoda(); veredicto(); refoco('#guardar-look'); } }
   else if (d.foto) { $('cambia-foto').dataset.id = d.foto; $('cambia-foto').value = ''; $('cambia-foto').click(); }
@@ -623,7 +631,7 @@ document.addEventListener('change', e => { if (e.target.id === 'base') { db.arma
 $('sorpresa').onclick = () => {
   const al = l => l[Math.floor(Math.random()*l.length)]?.id;
   for (let i = 0; i < 80; i++) {
-    const c = Math.random() < .35 && al(deCat('capa')), l = {capas:c ? [c] : [], arriba:al(deCat('arriba')), pants:al(deCat('pants')), calzado:al(deCat('calzado')), base:false};
+    const c = Math.random() < .35 && al(deCat('capa')), l = {capas:c ? [c] : [], arriba:al(deCat('arriba')), pants:al(deCat('pants')), calzado:al(deCat('calzado')), gorra:Math.random() < .4 && al(deCat('gorra')) || '', base:false};
     if (evaluar(l).n === 'Excelente' && firma(l) !== firma(db.armar)) { db.armar = l; break; }
   }
   guardar(); acomoda(); veredicto();
@@ -632,7 +640,7 @@ $('guardar-look').onclick = () => {
   const a = db.armar, igual = outfits().find(o => firma(o) === firma(a));
   if (igual) return aviso(`Ya está en tu Lookbook: ${igual.nombre}.`);
   const v = evaluar(a), corto = id => prenda(id).corto || prenda(id).nombre, id = 'l'+Date.now().toString(36);
-  db.looks.push({id, propio:true, nombre:`${corto(a.arriba)} + ${corto(a.pants)}`, capas:[...a.capas], arriba:a.arriba, pants:a.pants, calzado:a.calzado, base:a.base, tags:a.capas.length ? ['capas'] : [], tip:v.tip});
+  db.looks.push({id, propio:true, nombre:`${corto(a.arriba)} + ${corto(a.pants)}`, capas:[...a.capas], arriba:a.arriba, pants:a.pants, calzado:a.calzado, gorra:a.gorra, base:a.base, tags:a.capas.length ? ['capas'] : [], tip:v.tip});
   if (guardar()) aviso('Look guardado en Lookbook.', 'Ver', () => { Object.assign(filtro, LIMPIO); location.hash = 'todos'; setTimeout(() => hojaLook(id), 120); });
 };
 $('restaurar').onclick = () => { db.quitadas = []; guardar(); pintaCloset(); aviso('Prendas originales restauradas.'); };

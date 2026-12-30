@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "bash build.sh",
-    "test": "node pruebas/reglas.js && node pruebas/test.js && node pruebas/gest.js && node pruebas/vt.js && node pruebas/parte.js && node pruebas/axe2.js"
+    "test": "node pruebas/reglas.js && node pruebas/test.js && node pruebas/gest.js && node pruebas/vt.js && node pruebas/gorras.js && node pruebas/parte.js && node pruebas/axe2.js"
   },
   "devDependencies": {
     "@fontsource-variable/mona-sans": "6.0.0",

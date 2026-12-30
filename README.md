@@ -1,9 +1,9 @@
 # closet-y-lookbook-personal
 
-"Mi clóset": app web para elegir qué ponerte. Tiene 27 prendas y 38 outfits ordenados por plan (cena, cita, comida familiar, café, paseo, viaje, concierto y fiesta). Todo vive en un solo archivo, `index.html`: ábrelo en el navegador y listo.
+"Mi clóset": app web para elegir qué ponerte. Tiene 33 prendas y 44 outfits ordenados por plan (cena, cita, comida familiar, café, paseo, viaje, concierto y fiesta). Todo vive en un solo archivo, `index.html`: ábrelo en el navegador y listo.
 
 - **Lookbook:** eliges a dónde vas y deslizas cartas hasta encontrar tu look.
-- **Armar look:** combinas prendas y la app te dice si queda Excelente, Buena o Evitar.
+- **Armar look:** combinas prendas, con o sin gorra, y la app te dice si queda Excelente, Buena o Evitar.
 - **Mi clóset:** tus prendas en el perchero. Puedes agregar más con foto.
 
 Los favoritos, usos y prendas nuevas se guardan en el navegador de cada dispositivo. Reconocer una prenda solo con la foto funciona dentro de Claude; en cualquier otro lugar se llenan los datos a mano.
